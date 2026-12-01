@@ -49,11 +49,11 @@ def search():
     if not found:
         print(f"There is no {ask} you searched for.")
 search()
-import json
 moves = open("./moves.json", encoding="utf8")
-monkey = json.load(moves.file)
-# def see():
-#     ask = input("Which pokemons' moves would you like to see?")
-#     for moves in monkey:
-#         if
-# see()
+monkey = json.load(moves)
+def see():
+    ask = input("Which pokemons' moves would you like to see?")
+    if ask['type'] in monkey['type']:
+        for moves in monkey:
+            print(moves['ename'])
+see()
