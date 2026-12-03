@@ -52,14 +52,11 @@ search()
 moves = open("./moves.json", encoding="utf8")
 monkey = json.load(moves)
 def see():
-    ask = input("Which pokemons' moves would you like to see?")
-    found = False
-    selected = 0
+    ask = input("Which pokemon do you want to see the moves of?")
     for pokemon in data:
-        if ask in [pokemon_type.lower() for pokemon_type in pokemon["type"]]:
-            print(pokemon["name"]["english"])
-            selected = ask
-    for moves in monkey:
-        if selected['type'] in monkey['type']:
-            print(moves['ename'])    
+        if ask.lower() in pokemon["name"]["english"].lower():
+            for moves in monkey:
+                if moves['type'] in pokemon["type"]:
+                    print(moves["ename"])
+            break
 see()
